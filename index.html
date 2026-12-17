@@ -1224,6 +1224,46 @@
     #calendarView .calendar-allday>div{padding:3px 2px;}
   }
 
+  /* ---------- Journal ---------- */
+  .journal-tabs{display:flex;gap:6px;margin-top:12px;}
+  .journal-tabs button{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink-soft);font:inherit;font-size:13px;padding:6px 14px;cursor:pointer;}
+  .journal-tabs button.active{background:var(--ink);border-color:var(--ink);color:var(--surface);}
+  #journalContent[hidden],#notesContent[hidden]{display:none;}
+  .jr-head{display:flex;align-items:center;gap:6px;margin-top:12px;}
+  .jr-head > button:not(.btn){width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;flex:none;}
+  .jr-date{flex:1;min-width:0;text-align:center;font-weight:600;font-size:15px;}
+  .jr-date::first-letter{text-transform:uppercase;}
+  @media (max-width:720px){ #notesView .external-card{display:none;} .jr-head{margin-top:4px;} .journal-tabs{margin-top:4px;} }
+  .jr-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;}
+  .jr-card h2{margin:0 0 8px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;}
+  .jr-count{font-size:11px;font-weight:400;color:var(--ink-soft);}
+  .jr-list{list-style:none;margin:0;padding:0;}
+  .jr-goal{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-light);}
+  .jr-check{width:22px;height:22px;border:1.5px solid var(--ink-faint);border-radius:50%;background:transparent;color:#fff;font-size:12px;line-height:1;cursor:pointer;flex:none;padding:0;display:flex;align-items:center;justify-content:center;}
+  .jr-goal.done .jr-check{background:var(--accent);border-color:var(--accent);}
+  .jr-goal-title{flex:1;min-width:0;cursor:text;overflow-wrap:anywhere;}
+  .jr-goal.done .jr-goal-title{color:var(--ink-faint);text-decoration:line-through;}
+  .jr-goal-edit{flex:1;min-width:0;font:inherit;padding:5px 8px;border:1px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);}
+  .jr-goal-del{border:0;background:none;color:var(--ink-faint);font-size:18px;cursor:pointer;padding:2px 6px;}
+  .jr-empty{color:var(--ink-faint);font-size:13px;padding:4px 0;}
+  .jr-add{display:flex;gap:8px;margin-top:10px;}
+  .jr-add input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);}
+  .jr-plan li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;}
+  .jr-dot{width:10px;height:10px;border-radius:50%;flex:none;}
+  .jr-time{color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  #jrOpenPlanning{margin-top:8px;}
+  .jr-scale{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:13px;}
+  .jr-dots{display:inline-flex;gap:8px;}
+  .jr-dot-btn{width:26px;height:26px;border:1.5px solid var(--ink-faint);border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .jr-dot-btn.on{background:var(--accent);border-color:var(--accent);}
+  .jr-field{display:block;margin-top:10px;}
+  .jr-field > span,.jr-free-head > span{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;}
+  .jr-field textarea,.jr-text{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);resize:vertical;}
+  .jr-free{margin-top:14px;}
+  .jr-free-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;}
+  .jr-free-head .notes-mode{margin-bottom:0;}
+  .jr-preview{min-height:120px;}
+
 </style>
   <!-- Configuration PWA -->
   <link rel="manifest" href="manifest.json">
@@ -1272,7 +1312,7 @@
       <button data-section="cadence" class="active"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h2v2H8zM14 14h2v2h-2z"></path></svg><span>Cadence</span></button>
       <button data-section="tasks"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="m7 9 1.5 1.5L11 8"></path><line x1="13" y1="9" x2="18" y2="9"></line><path d="m7 14 1.5 1.5L11 13"></path><line x1="13" y1="14" x2="18" y2="14"></line></svg><span>Tâches</span></button>
       <button data-section="calendar"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path></svg><span>Agenda</span></button>
-    <button data-section="notes"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Notes</span></button>
+    <button data-section="notes"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Journal</span></button>
       <button data-section="more"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.41 1.41-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.02 1.56V21h-2v-.09a1.7 1.7 0 0 0-1.02-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.41-1.41.06-.06A1.7 1.7 0 0 0 9.46 15a1.7 1.7 0 0 0-1.56-1.02H7v-2h.9a1.7 1.7 0 0 0 1.56-1.02 1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.41-1.41.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.96 11H22v2h-1.04A1.7 1.7 0 0 0 19.4 15Z"></path><circle cx="14.43" cy="12" r="2.3"></circle></svg><span>Paramétrages</span></button>
     </nav>
   </header>
@@ -1323,9 +1363,11 @@
       </section>
       <section id="notesView" class="external-view" hidden aria-labelledby="notesTitle">
         <div class="external-card">
-          <h1 id="notesTitle">Notes</h1>
-          <p>Des notes courtes, conservées en Markdown et sauvegardées avec vos données Cadence.</p>
+          <h1 id="notesTitle">Journal</h1>
+          <p>Vos objectifs et votre journal du jour, plus vos notes en Markdown, sauvegardés avec vos données Cadence.</p>
         </div>
+        <div class="journal-tabs" id="journalTabs" role="tablist" aria-label="Sections du journal"><button type="button" role="tab" data-jtab="today">Aujourd’hui</button><button type="button" role="tab" data-jtab="notes">Notes</button></div>
+        <div id="journalContent"></div>
         <div id="notesContent"></div>
       </section>
       <section id="moreView" class="external-view" hidden aria-labelledby="moreTitle">
@@ -1342,7 +1384,7 @@
     <button data-section="cadence" class="active"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h2v2H8zM14 14h2v2h-2z"></path></svg><span>Cadence</span></button>
     <button data-section="tasks"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="m7 9 1.5 1.5L11 8"></path><line x1="13" y1="9" x2="18" y2="9"></line><path d="m7 14 1.5 1.5L11 13"></path><line x1="13" y1="14" x2="18" y2="14"></line></svg><span>Tâches</span></button>
     <button data-section="calendar"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path></svg><span>Agenda</span></button>
-    <button data-section="notes"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Notes</span></button>
+    <button data-section="notes"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Journal</span></button>
     <button data-section="more"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.41 1.41-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.02 1.56V21h-2v-.09a1.7 1.7 0 0 0-1.02-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.41-1.41.06-.06A1.7 1.7 0 0 0 9.46 15a1.7 1.7 0 0 0-1.56-1.02H7v-2h.9a1.7 1.7 0 0 0 1.56-1.02 1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.41-1.41.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.96 11H22v2h-1.04A1.7 1.7 0 0 0 19.4 15Z"></path><circle cx="14.43" cy="12" r="2.3"></circle></svg><span>Paramétrages</span></button>
   </nav>
 
@@ -1392,7 +1434,7 @@ function esc(s){const d=document.createElement('div');d.textContent=s==null?'':s
 
 /* ============ state ============ */
 function defaultState(){
-  return {version:1, updatedAt:null, savedBlocks:[], templates:[], halfDayTemplates:[], days:{}, notes:[]};
+  return {version:1, updatedAt:null, savedBlocks:[], templates:[], halfDayTemplates:[], days:{}, notes:[], journal:{}, goals:[]};
 }
 function normalizeState(data){
   const base=defaultState();
@@ -1404,6 +1446,22 @@ function normalizeState(data){
   out.templates=Array.isArray(out.templates)?out.templates:[];
   out.halfDayTemplates=Array.isArray(out.halfDayTemplates)?out.halfDayTemplates:[];
   out.days=(out.days && typeof out.days==='object' && !Array.isArray(out.days))?out.days:{};
+  const clamp5=v=>{ v=parseInt(v,10); return (v>=1&&v<=5)?v:0; };
+  const str=v=>typeof v==='string'?v:'';
+  out.journal={};
+  if(data.journal && typeof data.journal==='object' && !Array.isArray(data.journal)){
+    Object.keys(data.journal).forEach(k=>{
+      const e=data.journal[k]; if(!/^\d{4}-\d{2}-\d{2}$/.test(k) || !e || typeof e!=='object') return;
+      out.journal[k]={mood:clamp5(e.mood),energy:clamp5(e.energy),priorities:str(e.priorities),wins:str(e.wins),improve:str(e.improve),text:str(e.text),updatedAt:str(e.updatedAt)};
+    });
+  }
+  out.goals=Array.isArray(data.goals)?data.goals.filter(g=>g&&typeof g==='object'&&typeof g.title==='string').map(g=>({
+    id:String(g.id||uid()), title:g.title,
+    horizon:['day','week','month','year'].includes(g.horizon)?g.horizon:'day',
+    period:str(g.period), done:!!g.done, doneAt:g.done&&typeof g.doneAt==='string'?g.doneAt:null,
+    createdAt:typeof g.createdAt==='string'?g.createdAt:new Date().toISOString(),
+    parentId:g.parentId?String(g.parentId):null
+  })):[];
   out.notes=Array.isArray(out.notes)?out.notes.filter(n=>n&&typeof n==='object').map(n=>({
     id:String(n.id||uid()),
     title:typeof n.title==='string'?n.title:'',
@@ -2930,7 +2988,7 @@ function startGuidedTour(){
     {title:mobile()?'Le menu ⋮ et le zoom':'Le zoom de la grille',text:(mobile()?'Le menu ⋮ regroupe Imprimer / PDF, Exporter, Importer et le zoom (− et +). Par défaut, la journée entière tient à l’écran (« Ajusté ») ; − et + zooment si besoin, et « Ajuster » revient à l’affichage complet. Vous pouvez aussi pincer la grille à deux doigts.':'Par défaut, la journée entière tient à l’écran (« Ajusté »), sans défilement. − et + zooment si besoin ; ⤢ revient à l’affichage ajusté.'),target:()=>mobile()?'#moreActionsBtn':'#cadenceZoom',before:cad('week')},
     {title:'Vos tâches Todoist',text:'L’espace Tâches affiche vos tâches Todoist. Cochez le rond à gauche d’une tâche pour la terminer (quelques secondes pour annuler) ; Cadence ne crée ni ne modifie vos tâches autrement. Les titres sont mis en forme, la description se déplie avec « Détails », et les tâches dont le titre commence par « * » dans Todoist ne se cochent pas. La connexion se fait dans Paramétrages.',target:'#tasksView .external-card',before:()=>{goSection('tasks');}},
     {title:'Votre Google Calendar',text:'L’espace Agenda affiche vos événements Google Calendar, par jour, sur 3 jours ou par semaine, pour plusieurs agendas à la fois. Comme le planning, il s’ajuste à l’écran par défaut (zoom, ⤢, balayage). Il reste séparé de vos blocs Cadence. La connexion se fait en un clic depuis l’Agenda, ou dans Paramétrages.',target:'#calendarView .external-card',before:()=>{goSection('calendar');}},
-    {title:'Vos notes',text:'Écrivez en Markdown : le texte s’enregistre tout seul au fil de la frappe, et « Aperçu » affiche la note mise en forme. « Archiver » range une note qui ne sert plus (retrouvez-la par date d’archivage), « Supprimer » l’efface, avec quelques secondes pour annuler.',target:'#notesView .notes-layout, #notesView',before:()=>{goSection('notes');}},
+    {title:'Votre journal',text:'« Aujourd’hui » réunit vos objectifs du jour (à cocher), vos blocs du planning en lecture seule et votre journal : humeur et énergie de 1 à 5, priorités, réussites, à améliorer, plus un texte libre en Markdown (Écrire / Aperçu). Tout s’enregistre tout seul. Vos notes se trouvent dans l’onglet « Notes ».',target:'#notesView .notes-layout, #notesView',before:()=>{goSection('notes');}},
     {title:'Paramétrages',text:'Ici se gèrent les connexions Todoist et Google Calendar, la synchronisation, la sauvegarde de vos données et l’aide.',target:'#moreContent',before:()=>{goSection('more');}},
     {title:'Synchroniser vos appareils',text:'« Synchroniser » envoie vos données sur votre Google Drive (dans un espace privé réservé à Cadence) ou récupère celles d’un autre appareil. La version la plus récente est conservée : synchronisez avant et après une session de travail.',target:'#moreSyncCard',before:()=>{goSection('more');}},
     {title:'Sauvegarder vos données',text:'Vos données sont aussi conservées dans ce navigateur. « Exporter » crée un fichier de sauvegarde JSON ; « Importer » le restaure (le mode édition est requis).',target:'#moreDataCard',before:()=>{goSection('more');}},
@@ -3428,6 +3486,112 @@ function formatNoteDate(iso, withTime=false){
 function noteTitle(note){ return (note.title||'').trim() || 'Sans titre'; }
 function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
 function getCurrentNote(){ return STATE.notes.find(n=>n.id===currentNoteId) || null; }
+/* ============ Journal : objectifs du jour + journal du jour ============ */
+let journalTab=(function(){ try{ return localStorage.getItem('cadence-journal-tab-v1')==='notes' ? 'notes' : 'today'; }catch(e){ return 'today'; } })();
+let journalDate=new Date(); journalDate.setHours(0,0,0,0);
+let journalTextPreview=(function(){ try{ return localStorage.getItem('cadence-journal-preview-v1')==='1'; }catch(e){ return false; } })();
+let journalSaveTimer=null;
+const journalContentEl=document.getElementById('journalContent');
+function journalKey(){ return dateKey(journalDate); }
+function flushJournalSave(){ if(journalSaveTimer===null) return; clearTimeout(journalSaveTimer); journalSaveTimer=null; saveState(); }
+function journalEntryEmpty(e){ return !e.mood && !e.energy && !e.priorities.trim() && !e.wins.trim() && !e.improve.trim() && !e.text.trim(); }
+function setJournalField(field,value){
+  const key=journalKey();
+  const e=STATE.journal[key] || {mood:0,energy:0,priorities:'',wins:'',improve:'',text:'',updatedAt:''};
+  e[field]=value; e.updatedAt=new Date().toISOString();
+  if(journalEntryEmpty(e)) delete STATE.journal[key]; else STATE.journal[key]=e;
+  clearTimeout(journalSaveTimer);
+  journalSaveTimer=setTimeout(()=>{ journalSaveTimer=null; saveState(); const st=document.getElementById('jrStatus'); if(st) st.textContent='Enregistré '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); },350);
+}
+function todayGoals(){ const k=journalKey(); return STATE.goals.filter(g=>g.horizon==='day' && g.period===k); }
+function renderJournalGoals(){
+  const el=document.getElementById('jrGoals'); if(!el) return;
+  const list=todayGoals();
+  const done=list.filter(g=>g.done).length;
+  const count=document.getElementById('jrGoalsCount'); if(count) count.textContent=list.length?(done+' / '+list.length):'';
+  el.innerHTML=list.length ? list.map(g=>'<li class="jr-goal'+(g.done?' done':'')+'"><button type="button" class="jr-check" data-id="'+escapeHtml(g.id)+'" aria-pressed="'+(g.done?'true':'false')+'" aria-label="'+(g.done?'Décocher':'Cocher')+' : '+escapeHtml(g.title)+'">'+(g.done?'✓':'')+'</button><span class="jr-goal-title" data-id="'+escapeHtml(g.id)+'" tabindex="0" title="Modifier">'+escapeHtml(g.title)+'</span><button type="button" class="jr-goal-del" data-id="'+escapeHtml(g.id)+'" aria-label="Supprimer : '+escapeHtml(g.title)+'">×</button></li>').join('') : '<li class="jr-empty">Aucun objectif pour ce jour.</li>';
+  el.querySelectorAll('.jr-check').forEach(b=>b.addEventListener('click',()=>{
+    const g=STATE.goals.find(x=>x.id===b.dataset.id); if(!g) return;
+    g.done=!g.done; g.doneAt=g.done?new Date().toISOString():null; saveState(); renderJournalGoals();
+  }));
+  el.querySelectorAll('.jr-goal-del').forEach(b=>b.addEventListener('click',()=>{
+    const idx=STATE.goals.findIndex(x=>x.id===b.dataset.id); if(idx<0) return;
+    const [removed]=STATE.goals.splice(idx,1); saveState(); renderJournalGoals();
+    showUndoToast('Objectif « '+removed.title+' » supprimé.',()=>{ STATE.goals.splice(Math.min(idx,STATE.goals.length),0,removed); saveState(); renderJournalGoals(); });
+  }));
+  el.querySelectorAll('.jr-goal-title').forEach(span=>{
+    const edit=()=>{
+      const g=STATE.goals.find(x=>x.id===span.dataset.id); if(!g) return;
+      const input=document.createElement('input'); input.type='text'; input.className='jr-goal-edit'; input.value=g.title; input.setAttribute('aria-label','Modifier l’objectif');
+      span.replaceWith(input); input.focus(); input.select();
+      let finished=false;
+      const finish=(save)=>{ if(finished) return; finished=true; const v=input.value.trim(); if(save && v) { g.title=v; saveState(); } renderJournalGoals(); };
+      input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); finish(true); } else if(e.key==='Escape'){ finish(false); } });
+      input.addEventListener('blur',()=>finish(true));
+    };
+    span.addEventListener('click',edit);
+    span.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); edit(); } });
+  });
+}
+function addJournalGoal(){
+  const input=document.getElementById('jrGoalInput'); if(!input) return;
+  const title=input.value.trim(); if(!title) return;
+  STATE.goals.push({id:uid(),title,horizon:'day',period:journalKey(),done:false,doneAt:null,createdAt:new Date().toISOString(),parentId:null});
+  saveState(); input.value=''; renderJournalGoals(); input.focus();
+}
+function renderJournalPlanning(){
+  const el=document.getElementById('jrPlanning'); if(!el) return;
+  const blocks=((STATE.days[journalKey()]||{}).blocks||[]).slice().sort((a,b)=>a.start-b.start);
+  el.innerHTML=blocks.length ? blocks.map(b=>'<li><span class="jr-dot" style="background:'+escapeHtml(b.color||'#999')+'"></span><span class="jr-time">'+minToTimeStr(b.start)+'–'+minToTimeStr(b.end)+'</span><span>'+escapeHtml(b.title||'Sans titre')+'</span></li>').join('') : '<li class="jr-empty">Aucun bloc dans le planning ce jour-là.</li>';
+}
+function renderJournalSection(){
+  document.querySelectorAll('#journalTabs button').forEach(b=>{ const on=b.dataset.jtab===journalTab; b.classList.toggle('active',on); b.setAttribute('aria-selected',on?'true':'false'); });
+  journalContentEl.hidden = journalTab!=='today';
+  notesContentEl.hidden = journalTab!=='notes';
+  if(journalTab==='notes') renderNotes(); else renderJournalToday();
+}
+function renderJournalToday(){
+  const key=journalKey(), e=STATE.journal[key]||{mood:0,energy:0,priorities:'',wins:'',improve:'',text:''};
+  const isToday=key===dateKey(new Date());
+  const scale=(kind,label,val)=>'<div class="jr-scale" role="group" aria-label="'+label+'"><span>'+label+'</span><span class="jr-dots">'+[1,2,3,4,5].map(n=>'<button type="button" class="jr-dot-btn'+(n<=val?' on':'')+'" data-kind="'+kind+'" data-v="'+n+'" aria-pressed="'+(n===val?'true':'false')+'" aria-label="'+label+' '+n+' sur 5"></button>').join('')+'</span></div>';
+  const area=(id,label,ph,val)=>'<label class="jr-field" for="'+id+'"><span>'+label+'</span><textarea id="'+id+'" rows="2" placeholder="'+ph+'">'+escapeHtml(val)+'</textarea></label>';
+  const freeBody=journalTextPreview
+    ? '<div class="notes-preview jr-preview" id="jrPreview" tabindex="0" aria-label="Aperçu du texte libre">'+notePreviewHtml(e.text)+'</div>'
+    : '<textarea id="jrText" class="jr-text" rows="6" spellcheck="true" aria-label="Texte libre en Markdown" placeholder="# Texte libre\n\nÉcrivez ici en Markdown…">'+escapeHtml(e.text)+'</textarea>';
+  journalContentEl.innerHTML=
+    '<div class="jr-head"><button type="button" id="jrPrev" aria-label="Jour précédent">‹</button><div class="jr-date">'+escapeHtml(journalDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</div><button type="button" id="jrNext" aria-label="Jour suivant">›</button><button type="button" class="btn" id="jrToday"'+(isToday?' disabled':'')+'>Aujourd’hui</button></div>'+
+    '<section class="jr-card"><h2>Objectifs du jour <span class="jr-count" id="jrGoalsCount"></span></h2><ul class="jr-list" id="jrGoals"></ul><div class="jr-add"><input type="text" id="jrGoalInput" placeholder="Ajouter un objectif…" aria-label="Nouvel objectif du jour"><button type="button" class="btn primary" id="jrGoalAdd">Ajouter</button></div></section>'+
+    '<section class="jr-card"><h2>Planning du jour</h2><ul class="jr-list jr-plan" id="jrPlanning"></ul><button type="button" class="inline-link-btn" id="jrOpenPlanning">Ouvrir ce jour dans le planning</button></section>'+
+    '<section class="jr-card"><h2>Journal du jour <span class="jr-count" id="jrStatus"></span></h2>'+scale('mood','Humeur',e.mood)+scale('energy','Énergie',e.energy)+
+      area('jrPriorities','Priorités','Ce qui compte le plus aujourd’hui…',e.priorities)+area('jrWins','Réussites','Qu’est-ce qui s’est bien passé ?',e.wins)+area('jrImprove','À améliorer','Une chose à ajuster demain',e.improve)+
+      '<div class="jr-free"><div class="jr-free-head"><span>Texte libre (Markdown)</span><div class="notes-mode" role="group" aria-label="Mode du texte libre"><button type="button" id="jrModeEdit" class="'+(journalTextPreview?'':'active')+'" aria-pressed="'+(journalTextPreview?'false':'true')+'">Écrire</button><button type="button" id="jrModePreview" class="'+(journalTextPreview?'active':'')+'" aria-pressed="'+(journalTextPreview?'true':'false')+'">Aperçu</button></div></div>'+freeBody+'</div></section>';
+  renderJournalGoals(); renderJournalPlanning();
+  const q=id=>journalContentEl.querySelector(id);
+  const go=(delta)=>{ flushJournalSave(); if(delta===0){ journalDate=new Date(); journalDate.setHours(0,0,0,0); } else journalDate=addDays(journalDate,delta); renderJournalToday(); };
+  q('#jrPrev').addEventListener('click',()=>go(-1)); q('#jrNext').addEventListener('click',()=>go(1)); q('#jrToday').addEventListener('click',()=>go(0));
+  q('#jrGoalAdd').addEventListener('click',addJournalGoal);
+  q('#jrGoalInput').addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); addJournalGoal(); } });
+  q('#jrOpenPlanning').addEventListener('click',()=>{ flushJournalSave(); refDate=new Date(journalDate); currentView='day'; pendingScrollNow=true; appSection='cadence'; document.querySelectorAll('.app-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section==='cadence')); renderApp(); });
+  journalContentEl.querySelectorAll('.jr-dot-btn').forEach(b=>b.addEventListener('click',()=>{
+    const kind=b.dataset.kind, v=Number(b.dataset.v), cur=(STATE.journal[key]||{})[kind]||0;
+    setJournalField(kind, cur===v?0:v); flushJournalSave(); renderJournalToday();
+  }));
+  [['#jrPriorities','priorities'],['#jrWins','wins'],['#jrImprove','improve'],['#jrText','text']].forEach(([sel,field])=>{
+    const t=q(sel); if(!t) return;
+    const fit=()=>{ t.style.height='auto'; t.style.height=Math.min(t.scrollHeight+2,400)+'px'; };
+    t.addEventListener('input',()=>{ setJournalField(field,t.value); fit(); }); fit();
+  });
+  q('#jrModeEdit').addEventListener('click',()=>{ if(!journalTextPreview) return; flushJournalSave(); journalTextPreview=false; try{localStorage.setItem('cadence-journal-preview-v1','0');}catch(err){} renderJournalToday(); });
+  q('#jrModePreview').addEventListener('click',()=>{ if(journalTextPreview) return; flushJournalSave(); journalTextPreview=true; try{localStorage.setItem('cadence-journal-preview-v1','1');}catch(err){} renderJournalToday(); });
+}
+document.querySelectorAll('#journalTabs button').forEach(b=>b.addEventListener('click',()=>{
+  flushJournalSave(); flushNotesSave(); journalTab=b.dataset.jtab;
+  try{ localStorage.setItem('cadence-journal-tab-v1',journalTab); }catch(e){}
+  renderJournalSection();
+}));
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushJournalSave(); });
+window.addEventListener('pagehide',flushJournalSave);
+
 let notesPreview=false;
 try{ notesPreview=localStorage.getItem('cadence-notes-preview-v1')==='1'; }catch(e){}
 function setNotesPreview(value){
@@ -3595,7 +3759,7 @@ function renderApp(){
   const cadenceZoomLabel=document.getElementById('cadenceZoomLabel'); if(cadenceZoomLabel) cadenceZoomLabel.textContent=zoomLabelText();
   document.body.classList.toggle('external-section', !isCadence);
   cadenceControlsEls.forEach(el=>{ el.style.display = isCadence ? (el.id==='cadenceActions' ? 'flex' : 'flex') : 'none'; });
-  sectionTitleEl.textContent = isCadence ? '' : ({tasks:'Tâches',calendar:'Agenda',notes:'Notes',more:'Paramétrages'}[appSection] || 'Cadence');
+  sectionTitleEl.textContent = isCadence ? '' : ({tasks:'Tâches',calendar:'Agenda',notes:'Journal',more:'Paramétrages'}[appSection] || 'Cadence');
   weekViewEl.hidden = !isCadence || (currentView!=='week' && currentView!=='threeday');
   dayViewEl.hidden = !isCadence || currentView!=='day';
   templatesViewEl.hidden = !isCadence || currentView!=='templates';
@@ -3627,7 +3791,7 @@ function renderApp(){
     closeSidebar();
     if(appSection==='tasks'){ renderTodoist(); if(window.CadenceTodoist.isConnected() && !todoistLoaded) loadTodoistTasks(); }
     if(appSection==='calendar'){ renderCalendar(); if(window.CadenceGoogleCalendar.isConnected()){ loadCalendarCalendars().then(()=>{renderCalendar();loadCalendarEvents();}).catch(showCalendarError); } }
-    if(appSection==='notes'){ renderNotes(); }
+    if(appSection==='notes'){ renderJournalSection(); }
     if(appSection==='more'){ renderMore(); }
   }
 }
